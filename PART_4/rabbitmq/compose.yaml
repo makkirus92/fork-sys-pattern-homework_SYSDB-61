@@ -1,0 +1,43 @@
+
+services:
+  test_C_01:
+    image: rabbitmq:3.13.7-management
+    container_name: test_C_01
+    hostname: test_C_01
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+      RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_ERLANG_COOKIE}
+      RABBITMQ_NODENAME: rabbit@test_C_01
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - test_C_01_data:/var/lib/rabbitmq
+    networks:
+      - rabbitmq_net
+
+  test_C_02:
+    image: rabbitmq:3.13.7-management
+    container_name: test_C_02
+    hostname: test_C_02
+    restart: unless-stopped
+    environment:
+      RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_ERLANG_COOKIE}
+      RABBITMQ_NODENAME: rabbit@test_C_02
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - test_C_02_data:/var/lib/rabbitmq
+    networks:
+      - rabbitmq_net
+
+volumes:
+  test_C_01_data:
+  test_C_02_data:
+
+networks:
+  rabbitmq_net:
+    driver: bridge
